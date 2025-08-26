@@ -1,0 +1,13 @@
+name: release-note-agent
+description: "Agent tự động tạo release note khi merge PR"
+entrypoint: main.py
+triggers:
+  - event: pull_request.closed
+    conditions:
+      merged: true
+permissions:
+  contents: write
+  pull-requests: read
+  issues: read
+secrets:
+  - OPENAI_API_KEY
